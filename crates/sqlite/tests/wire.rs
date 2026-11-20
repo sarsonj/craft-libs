@@ -89,14 +89,14 @@ fn page_size_and_usable_validation() {
 
 #[test]
 fn local_payload_len_matches_sqlite_btree_formulas() {
-    // Table leaf (usable = 512): X = 477, M = 35, span = 508.
+    // Table leaf (usable = 512): X = 477, M = ((500 * 32) / 255) - 23 = 39, span = 508.
     assert_eq!(local_payload_len(512, 477, true), Ok(477));
-    assert_eq!(local_payload_len(512, 478, true), Ok(35));
-    assert_eq!(local_payload_len(512, 543, true), Ok(35));
+    assert_eq!(local_payload_len(512, 478, true), Ok(39));
+    assert_eq!(local_payload_len(512, 543, true), Ok(39));
     assert_eq!(local_payload_len(512, 600, true), Ok(92));
-    // Index B-tree (usable = 512): X = ((500 * 64) / 255) - 23 = 102, M = 35.
+    // Index B-tree (usable = 512): X = ((500 * 64) / 255) - 23 = 102, M = 39.
     assert_eq!(local_payload_len(512, 102, false), Ok(102));
-    assert_eq!(local_payload_len(512, 103, false), Ok(35));
+    assert_eq!(local_payload_len(512, 103, false), Ok(39));
     assert_eq!(local_payload_len(34, 10, true), Err(Error::UsablePageSizeTooSmall(34)));
 }
 
